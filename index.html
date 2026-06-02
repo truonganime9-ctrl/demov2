@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPOTCLOUD PRO - Nền tảng Stream Nhạc Trực Tuyến Tối Ưu</title>
+    <meta name="description" content="Trải nghiệm nghe nhạc trực tuyến không giới hạn kết hợp sức mạnh từ SoundCloud và thư viện cá nhân của bạn trên SpotCloud Pro.">
+    <meta property="og:title" content="SPOTCLOUD PRO - Nghe nhạc bản quyền chất lượng cao">
+    <meta property="og:description" content="Nền tảng Stream nhạc hiện đại mượt mà, hỗ trợ tạo playlist, upload nhạc cá nhân, bảo mật an toàn.">
+    <meta property="og:image" content="https://picsum.photos/1200/630?random=seo">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #00e5ff;
+            --secondary: #ff007f;
+            --bg: #050505;
+            --card: rgba(255, 255, 255, 0.03);
+            --surface: rgba(255,255,255,.05);
+            --surface2: rgba(255,255,255,.1);
+            --text: #fff;
+            --border: rgba(255,255,255,.08);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+        body { background:var(--bg); color:var(--text); padding-bottom:140px; overflow-x:hidden; }
+
+        /* NAVBAR & RESPONSIVE FIXES (MỤC 10) */
+        .navbar { position:fixed; top:0; left:0; width:100%; height:80px; padding:0 30px; display:flex; align-items:center; justify-content:space-between; background:rgba(5,5,5,.8); backdrop-filter:blur(15px); border-bottom:1px solid var(--border); z-index:999; }
+        .nav-left { display:flex; align-items:center; gap:20px; flex:1; max-width:70%; }
+        .logo-wrap { cursor:pointer; min-width:180px; }
+        .logo { font-size:24px; font-weight:800; display:flex; align-items:center; gap:10px; background:linear-gradient(45deg, var(--primary), var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        
+        /* FIXED RESPONSIVE SEARCH (MỤC 10) */
+        .search { width:100%; max-width:450px; position:relative; }
+        .search input { width:100%; height:44px; background:var(--surface); border:1px solid var(--border); outline:none; border-radius:30px; padding:0 45px 0 20px; color:white; transition:.3s; }
+        .search input:focus { border-color:var(--primary); box-shadow:0 0 15px rgba(0,229,255,.2); }
+        .search i { position:absolute; right:15px; top:14px; color:#888; }
+        .search-tags { display:flex; gap:6px; margin-top:6px; overflow-x:auto; white-space:nowrap; padding-bottom:2px; }
+        .search-tags::-webkit-scrollbar { display:none; }
+        .search-tags span { font-size:11px; padding:4px 10px; border-radius:30px; background:var(--surface); color:#aaa; cursor:pointer; }
+
+        .nav-right { display:flex; align-items:center; gap:15px; }
+        .premium-btn { padding:10px 18px; border:none; border-radius:30px; background:linear-gradient(45deg, #ffd700, #ff9900); font-weight:700; cursor:pointer; transition:.3s; display:flex; align-items:center; gap:6px; }
+        .auth-btn, .action-btn { padding:10px 18px; border:none; border-radius:30px; background:var(--surface); color:white; cursor:pointer; transition:.3s; }
+        .auth-btn:hover, .action-btn:hover { background:var(--surface2); }
+        
+        /* APP LAYOUT - TABS SIDEBAR (MỤC 5) */
+        .app-container { display:flex; max-width:1700px; margin:100px auto 0; padding:0 20px; gap:20px; }
+        .sidebar { width:240px; background:var(--card); border-radius:20px; padding:20px; border:1px solid var(--border); height:fit-content; }
+        .sidebar-menu { list-style:none; }
+        .sidebar-menu li { padding:12px 15px; border-radius:12px; cursor:pointer; margin-bottom:5px; transition:.2s; display:flex; align-items:center; gap:12px; color:#aaa; }
+        .sidebar-menu li:hover, .sidebar-menu li.active { background:var(--surface); color:#fff; }
+        .main-content { flex:1; min-width:0; }
+
+        /* GRID MUSIC CARDS */
+        .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap:20px; }
+        .spotify-card { background:var(--card); padding:14px; border-radius:16px; cursor:pointer; transition:.3s; position:relative; border:1px solid transparent; }
+        .spotify-card:hover { transform:translateY(-5px); background:rgba(255,255,255,.06); border-color:var(--border); }
+        .spotify-card img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:12px; }
+        .spotify-card .title { margin-top:10px; font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .spotify-card .artist { font-size:12px; color:#888; margin-top:2px; }
+        
+        .card-actions { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+        .like-btn-icon { color:#666; cursor:pointer; transition:.2s; }
+        .like-btn-icon.liked { color:var(--secondary); }
+
+        /* PLAYER CONTROL */
+        .player { position:fixed; bottom:0; left:0; width:100%; height:105px; background:rgba(5,5,5,.95); backdrop-filter:blur(25px); border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 30px; z-index:1000; }
+        .left { display:flex; align-items:center; gap:15px; width:30%; min-width:200px; }
+        .disk { width:65px; height:65px; border-radius:50%; object-fit:cover; border:2px solid #222; transition: transform 0.5s; }
+        .spinning { animation:spin 4s linear infinite; }
+        @keyframes spin { 100% { transform:rotate(360deg); } }
+        
+        .center { flex:1; display:flex; flex-direction:column; align-items:center; }
+        .controls { display:flex; align-items:center; gap:20px; }
+        .play-main { width:50px; height:50px; border-radius:50%; border:none; background:linear-gradient(45deg, var(--primary), var(--secondary)); color:white; font-size:18px; cursor:pointer; }
+        
+        /* TOAST ERROR & SUCCESS (MỤC 9) */
+        .toast { position:fixed; top:95px; right:25px; background:rgba(20,20,20,.9); border:1px solid var(--border); backdrop-filter:blur(15px); padding:14px 22px; border-radius:14px; transform:translateX(200%); transition:.35s; z-index:9999; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+        .toast.show { transform:translateX(0); }
+
+        /* MODALS */
+        .modal { position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; z-index:99999; }
+        .modal-box { width:90%; max-width:400px; background:#111; border:1px solid var(--border); padding:25px; border-radius:20px; }
+        .modal-box h2 { margin-bottom:15px; font-size:22px; }
+        .modal-box input, .modal-box select { width:100%; height:45px; margin-bottom:12px; border:none; outline:none; border-radius:10px; background:#1b1b1b; padding:0 15px; color:white; }
+        .modal-box button { width:100%; height:45px; border:none; border-radius:10px; background:linear-gradient(45deg, var(--primary), var(--secondary)); color:white; font-weight:700; cursor:pointer; }
+        
+        /* TABLE ADMIN PANEL (MỤC 12) */
+        .admin-table { width:100%; border-collapse:collapse; margin-top:20px; }
+        .admin-table th, .admin-table td { padding:12px; text-align:left; border-bottom:1px solid var(--border); }
+        .admin-table th { background:var(--surface); }
+
+        /* MOBILE RESPONSIVE QUERIES (MỤC 10) */
+        @media (max-width: 768px) {
+            .navbar { height:auto; padding:15px; flex-direction:column; gap:10px; }
+            .nav-left { max-width:100%; width:100%; flex-direction:column; gap:10px; }
+            .search { max-width:100%; }
+            .nav-right { width:100%; justify-content:space-between; }
+            .app-container { flex-direction:column; margin-top:190px; }
+            .sidebar { width:100%; }
+            .player { flex-direction:column; height:auto; padding:15px; gap:10px; }
+            .left, .center, .right { width:100%; justify-content:center; text-align:center; }
+            .left { flex-direction:column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast" id="toast">Đang kết nối...</div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-box">
+            <h2 id="authTitle">Đăng nhập</h2>
+            <input type="text" id="authUsername" placeholder="Tên người dùng">
+            <input type="password" id="authPassword" placeholder="Mật khẩu">
+            <button id="authSubmitBtn" onclick="handleAuthSubmit()">Xác thực</button>
+            <p style="text-align:center; margin-top:15px; font-size:13px; color:#aaa; cursor:pointer;" onclick="toggleAuthMode()" id="authToggleMsg">Chưa có tài khoản? Đăng ký ngay</p>
+            <button onclick="closeAuthModal()" style="background:transparent; color:#666; margin-top:5px;">Hủy bỏ</button>
+        </div>
+    </div>
+
+    <div class="modal" id="uploadModal">
+        <div class="modal-box">
+            <h2>Upload Nhạc Cá Nhân 👑</h2>
+            <input type="text" id="upTitle" placeholder="Tiêu đề bài hát">
+            <label style="font-size:12px; color:#888;">File âm thanh (MP3):</label>
+            <input type="file" id="upAudio" accept="audio/mp3">
+            <label style="font-size:12px; color:#888;">Ảnh bìa (Tùy chọn):</label>
+            <input type="file" id="upImage" accept="image/*">
+            <button onclick="submitUploadSong()">Bắt đầu tải lên</button>
+            <button onclick="closeUploadModal()" style="background:transparent; color:#666; margin-top:5px;">Hủy</button>
+        </div>
+    </div>
+
+    <div class="modal" id="paymentModal">
+        <div class="modal-box" style="max-width: 420px; text-align: center; border-color: #ffd700;">
+            <h2 style="color: #ffd700;"><i class="fas fa-crown"></i> Nâng Cấp PREMIUM</h2>
+            <p style="color: #aaa; font-size: 13px; margin-bottom: 20px;">Quét mã QR bằng Ví MoMo hoặc App Ngân hàng để thanh toán tự động.</p>
+            
+            <div style="background: white; padding: 15px; border-radius: 16px; display: inline-block; box-shadow: 0 0 20px rgba(0,229,255,0.15); margin-bottom: 15px;">
+                <img id="paymentQRCode" src="" style="width: 220px; height: 220px; object-fit: contain; display: block;">
+            </div>
+
+            <div style="background: var(--surface); padding: 15px; border-radius: 12px; text-align: left; margin-bottom: 20px; font-size: 14px; border: 1px solid var(--border);">
+                <p style="margin-bottom: 6px;">💰 <b>Gói dịch vụ:</b> <span style="color: #fff;">SpotCloud VIP (Vĩnh viễn)</span></p>
+                <p style="margin-bottom: 6px;">💵 <b>Số tiền:</b> <span style="color: var(--primary); font-weight: bold;">49,000 đ</span></p>
+                <p style="margin-bottom: 0;">📝 <b>Nội dung CK:</b> <span id="paymentMemo" style="color: var(--secondary); font-weight: bold; letter-spacing: 1px;">SPOTCLOUD</span></p>
+            </div>
+
+            <button onclick="confirmPaymentReal()" style="background: linear-gradient(45deg, #ffd700, #ff9900); color: black; font-weight: 800;">Tôi Đã Chuyển Khoản Thành Công</button>
+            <button onclick="closePaymentModal()" style="background: transparent; color: #555; margin-top: 8px; font-size: 13px; cursor: pointer;">Hủy giao dịch</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo-wrap" onclick="switchTab('explore')">
+                <div class="logo"><i class="fab fa-soundcloud"></i> SPOTCLOUD</div>
+            </div>
+            <div class="search">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm bài hát qua API thực tế...">
+                <i class="fas fa-search" style="cursor:pointer;" onclick="executeSearch()"></i>
+                <div class="search-tags">
+                    <span onclick="quickSearch('Sơn Tùng MTP')">Sơn Tùng</span>
+                    <span onclick="quickSearch('Lofi Chill')">Lofi Chill</span>
+                    <span onclick="quickSearch('Remix TikTok')">TikTok Viral</span>
+                </div>
+            </div>
+        </div>
+        <div class="nav-right" id="navUserArea">
+            <button class="premium-btn" onclick="activatePremiumReal()"><i class="fas fa-crown"></i> Kích hoạt Premium</button>
+            <button class="auth-btn" onclick="openAuthModal('login')">Đăng nhập</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="active" id="tab-explore" onclick="switchTab('explore')"><i class="fas fa-compass"></i> Khám phá</li>
+                <li id="tab-search" onclick="switchTab('search')" style="display:none;"><i class="fas fa-search"></i> Tìm kiếm</li>
+                <li id="tab-likes" onclick="switchTab('likes')"><i class="fas fa-heart"></i> Bài hát đã thích</li>
+                <li id="tab-history" onclick="switchTab('history')"><i class="fas fa-history"></i> Lịch sử nghe</li>
+                <li id="tab-custom" onclick="switchTab('custom')"><i class="fas fa-cloud-upload-alt"></i> Nhạc Cloud</li>
+                <li id="tab-admin" onclick="switchTab('admin')" style="display:none; color: #ff007f;"><i class="fas fa-user-shield"></i> Admin Panel</li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div id="view-explore" class="tab-view">
+                <h2 style="margin-bottom:20px;">Dành Cho Bạn Hôm Nay</h2>
+                <div class="grid" id="exploreMusicGrid"></div>
+            </div>
+
+            <div id="view-search" class="tab-view" style="display:none;">
+                <h2 style="margin-bottom:20px;" id="searchHeaderTitle">Kết quả tìm kiếm</h2>
+                <div class="grid" id="searchMusicGrid"></div>
+            </div>
+
+            <div id="view-likes" class="tab-view" style="display:none;">
+                <h2 style="margin-bottom:20px;">Thư viện yêu thích của bạn</h2>
+                <div class="grid" id="likesMusicGrid"></div>
+            </div>
+
+            <div id="view-history" class="tab-view" style="display:none;">
+                <h2 style="margin-bottom:20px;">Lịch sử phát nhạc</h2>
+                <div class="grid" id="historyMusicGrid"></div>
+            </div>
+
+            <div id="view-custom" class="tab-view" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                    <h2>Kho nhạc cá nhân tải lên</h2>
+                    <button class="action-btn" id="uploadTriggerBtn" onclick="openUploadModal()" style="background:var(--primary); color:black; font-weight:bold;"><i class="fas fa-plus"></i> Upload File</button>
+                </div>
+                <div class="grid" id="customMusicGrid"></div>
+            </div>
+
+            <div id="view-admin" class="tab-view" style="display:none;">
+                <h2>Quản trị hệ thống (Admin Panel)</h2>
+                <table class="admin-table">
+                    <thead>
+                        <tr><th>ID Người Dùng</th><th>Tên Tài Khoản</th><th>Vai Trò</th><th>Trạng Tính Premium</th><th>Hành Động</th></tr>
+                    </thead>
+                    <tbody id="adminUserTableBody"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div class="player">
+        <div class="left">
+            <img id="pImg" class="disk" src="https://picsum.photos/200">
+            <div style="min-width:0;">
+                <div id="pTitle" style="font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Chưa phát nhạc</div>
+                <div id="pArtist" style="color:#888; font-size:12px;">---</div>
+            </div>
+            <i class="far fa-heart like-btn-icon" id="mainPlayerHeart" style="font-size:20px; margin-left:15px;" onclick="likeCurrentSong()"></i>
+        </div>
+        <div class="center">
+            <div class="controls">
+                <button class="play-main" id="playBtn" onclick="togglePlayState()"><i class="fas fa-play"></i></button>
+            </div>
+        </div>
+        <div style="width:20%; display:flex; align-items:center; gap:10px;" class="right">
+            <i class="fas fa-volume-up"></i>
+            <input type="range" id="volumeSlider" min="0" max="100" value="80" style="width:100%; cursor:pointer;">
+        </div>
+    </div>
+
+    <div id="sc-engine-container"></div>
+    <audio id="localAudioPlayer" style="display:none;"></audio>
+
+    <script src="https://w.soundcloud.com/player/api.js"></script>
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        let currentUser = null;
+        let token = localStorage.getItem('token') || null;
+        
+        let currentQueue = [];
+        let currentTrackIndex = 0;
+        let scWidget = null;
+        let isPlaying = false;
+        let currentSongObject = null;
+        let authMode = 'login'; // login hoặc register
+
+        /* INITIALIZATION */
+        window.addEventListener('load', async () => {
+            if (token) {
+                await fetchUserProfile();
+            }
+            loadExploreSongs();
+            setupVolumeControl();
+        });
+
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.borderColor = isError ? 'var(--secondary)' : 'var(--primary)';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        /* 🔴 MỤC 4 & 1: XỬ LÝ AUTH THẬT */
+        function openAuthModal(mode) {
+            authMode = mode;
+            document.getElementById('authModal').style.display = 'flex';
+            toggleAuthMode(mode);
+        }
+        function closeAuthModal() { document.getElementById('authModal').style.display = 'none'; }
+        
+        function toggleAuthMode(forcedMode = null) {
+            if (forcedMode) authMode = forcedMode;
+            else authMode = (authMode === 'login') ? 'register' : 'login';
+
+            const title = document.getElementById('authTitle');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const toggleMsg = document.getElementById('authToggleMsg');
+
+            if (authMode === 'login') {
+                title.innerText = 'Đăng nhập';
+                submitBtn.innerText = 'Đăng nhập';
+                toggleMsg.innerText = 'Chưa có tài khoản? Đăng ký ngay';
+            } else {
+                title.innerText = 'Đăng ký tài khoản';
+                submitBtn.innerText = 'Đăng ký';
+                toggleMsg.innerText = 'Đã có tài khoản? Quay lại đăng nhập';
+            }
+        }
+
+        async function handleAuthSubmit() {
+            const username = document.getElementById('authUsername').value;
+            const password = document.getElementById('authPassword').value;
+            if(!username || !password) return showToast('Vui lòng điền đủ thông tin!', true);
+
+            const endpoint = authMode === 'login' ? '/auth/login' : '/auth/register';
+            try {
+                const res = await fetch(`${API_BASE}${endpoint}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+                if(!res.ok) throw new Error(data.error);
+
+                if (authMode === 'login') {
+                    token = data.token;
+                    localStorage.setItem('token', token);
+                    currentUser = data.user;
+                    showToast('👋 Đăng nhập thành công!');
+                    renderUserArea();
+                    closeAuthModal();
+                    location.reload();
+                } else {
+                    showToast('🎉 Đăng ký thành công! Hãy đăng nhập.');
+                    toggleAuthMode('login');
+                }
+            } catch(err) {
+                showToast(err.message, true);
+            }
+        }
+
+        async function fetchUserProfile() {
+            try {
+                const res = await fetch(`${API_BASE}/auth/me`, {
+                    headers: {'Authorization': `Bearer ${token}`}
+                });
+                if (res.ok) {
+                    currentUser = await res.json();
+                    renderUserArea();
+                } else {
+                    logout();
+                }
+            } catch { logout(); }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            token = null; currentUser = null;
+            location.reload();
+        }
+
+        function renderUserArea() {
+            const area = document.getElementById('navUserArea');
+            if (currentUser) {
+                let adminBtn = currentUser.role === 'admin' ? `<button class="action-btn" style="border-color:var(--secondary);" onclick="switchTab('admin')">Admin</button>` : '';
+                let crown = currentUser.isPremium ? '👑 ' : '';
+                area.innerHTML = `
+                    ${adminBtn}
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <img src="${currentUser.avatar}" style="width:35px; height:35px; border-radius:50%; border:1px solid var(--primary);">
+                        <span style="font-weight:bold; color: ${currentUser.isPremium ? '#ffd700' : '#fff'}">${crown}${currentUser.username}</span>
+                    </div>
+                    <button class="auth-btn" onclick="logout()">Đăng xuất</button>
+                `;
+                if(currentUser.role === 'admin') document.getElementById('tab-admin').style.display = 'flex';
+            }
+        }
+
+        /* 🔴 MỤC 2: KÍCH HOẠT PREMIUM - MỞ MODAL VÀ TỰ SINH QR CHUẨN */
+        function activatePremiumReal() {
+            if(!token) return openAuthModal('login');
+            if(currentUser && currentUser.isPremium) return showToast('Bạn đã là tài khoản VIP rồi! 👑', true);
+            
+            // Tạo nội dung chuyển khoản động theo tên User
+            const usernameClean = (currentUser ? currentUser.username : 'GUEST').toUpperCase().replace(/\s+/g, '_');
+            const memo = `SPOTCLOUD_${usernameClean}`;
+            document.getElementById('paymentMemo').innerText = memo;
+            
+            // THÔNG TIN VÍ MOMO CỦA ÔNG
+            const BANK_ID = "MOMO"; 
+            const ACCOUNT_NO = "PSP2611816200000043"; 
+            const AMOUNT = 49000; 
+            
+            // Gọi API VietQR lấy mã QR tự động điền thông tin khoản chuyển
+            const qrUrl = `https://img.vietqr.io/image/${BANK_ID}-${ACCOUNT_NO}-qr_only.png?amount=${AMOUNT}&addInfo=${encodeURIComponent(memo)}`;
+            
+            document.getElementById('paymentQRCode').src = qrUrl;
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        /* XÁC NHẬN KÍCH HOẠT LÊN SERVER */
+        async function confirmPaymentReal() {
+            showToast('⏳ Hệ thống đang kiểm tra giao dịch...');
+            
+            try {
+                const res = await fetch(`${API_BASE}/premium/activate`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                const data = await res.json();
+                if(!res.ok) throw new Error(data.error);
+                
+                showToast('🎉 Kích hoạt Premium thành công! Chào mừng VIP Chủ tịch.');
+                closePaymentModal();
+                
+                await fetchUserProfile(); 
+            } catch(err) {
+                showToast(err.message, true);
+            }
+        }
+
+        /* UI TABS SWITCHING */
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-view').forEach(v => v.style.display = 'none');
+            document.querySelectorAll('.sidebar-menu li').forEach(li => li.classList.remove('active'));
+            
+            document.getElementById(`view-${tabName}`).style.display = 'block';
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+
+            if(tabName === 'likes') loadLikedSongs();
+            if(tabName === 'history') loadHistorySongs();
+            if(tabName === 'custom') loadCustomSongs();
+            if(tabName === 'admin') loadAdminPanel();
+        }
+
+        /* 🟠 MỤC 9: XỬ LÝ LỖI TÌM KIẾM NHẠC CHUẨN XÁC */
+        async function searchMusic(keyword) {
+            if(!keyword) return;
+            showToast('🔍 Đang tìm nhạc từ SoundCloud...');
+            try {
+                const res = await fetch(`${API_BASE}/search?q=${encodeURIComponent(keyword)}`);
+                const data = await res.json();
+                if(!res.ok) throw new Error(data.error || 'Lỗi bất định từ máy chủ.');
+
+                currentQueue = data;
+                document.getElementById('searchHeaderTitle').innerText = `Kết quả tìm kiếm cho: "${keyword}" (${data.length} bài)`;
+                document.getElementById('tab-search').style.display = 'flex';
+                switchTab('search');
+                renderMusicGrid(data, 'searchMusicGrid');
+            } catch(err) {
+                showToast(err.message, true); 
+            }
+        }
+
+        function executeSearch() { searchMusic(document.getElementById('searchInput').value); }
+        document.getElementById('searchInput').addEventListener('keypress', (e) => { if(e.key === 'Enter') executeSearch(); });
+        function quickSearch(txt) { document.getElementById('searchInput').value = txt; searchMusic(txt); }
+
+        async function loadExploreSongs() {
+            try {
+                const res = await fetch(`${API_BASE}/search?q=Vpop Hot Hits`);
+                if(res.ok) {
+                    currentQueue = await res.json();
+                    renderMusicGrid(currentQueue, 'exploreMusicGrid');
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        /* RENDER MUSIC CARDS */
+        function renderMusicGrid(songsList, elementId) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = songsList.length === 0 ? '<p style="color:#666; padding:20px;">Trống.</p>' : '';
+            
+            songsList.forEach((song, idx) => {
+                const card = document.createElement('div');
+                card.className = 'spotify-card';
+                card.innerHTML = `
+                    <img src="${song.img}">
+                    <div class="title">${song.title}</div>
+                    <div class="artist">${song.artist}</div>
+                    <div class="card-actions">
+                        <i class="fas fa-play" style="color:var(--primary)"></i>
+                        <i class="fas fa-heart like-btn-icon" id="heart-${elementId}-${idx}"></i>
+                    </div>
+                `;
+                card.querySelector('.fa-play').onclick = (e) => {
+                    e.stopPropagation();
+                    currentQueue = songsList;
+                    playSongObject(song, idx);
+                };
+                card.querySelector('.like-btn-icon').onclick = (e) => {
+                    e.stopPropagation();
+                    toggleLikeSong(song, `heart-${elementId}-${idx}`);
+                };
+                container.appendChild(card);
+            });
+        }
+
+        /* AUDIO CONTROLLER */
+        function playSongObject(song, index) {
+            currentTrackIndex = index;
+            currentSongObject = song;
+            
+            document.getElementById('pImg').src = song.img;
+            document.getElementById('pTitle').innerText = song.title;
+            document.getElementById('pArtist').innerText = song.artist;
+            document.getElementById('pImg').classList.add('spinning');
+
+            const localPlayer = document.getElementById('localAudioPlayer');
+            localPlayer.pause();
+            document.getElementById('sc-engine-container').innerHTML = '';
+
+            if (song.isLocal) {
+                localPlayer.src = song.src;
+                localPlayer.play();
+                isPlaying = true;
+                updatePlayButtonIcon(true);
+                savePlaybackHistory(song);
+            } else {
+                document.getElementById('sc-engine-container').innerHTML = `
+                    <iframe id="sc-widget-frame" width="1" height="1" allow="autoplay" 
+                    src="https://w.soundcloud.com/player/?url=${encodeURIComponent(song.src)}&auto_play=true&hide_related=true&visual=false"></iframe>`;
+                
+                setTimeout(() => {
+                    const iframe = document.getElementById('sc-widget-frame');
+                    scWidget = SC.Widget(iframe);
+                    scWidget.bind(SC.Widget.Events.READY, () => {
+                        scWidget.setVolume(document.getElementById('volumeSlider').value);
+                    });
+                    scWidget.bind(SC.Widget.Events.FINISH, () => { nextTrack(); });
+                    isPlaying = true;
+                    updatePlayButtonIcon(true);
+                    savePlaybackHistory(song);
+                }, 3000);
+            }
+        }
+
+        function togglePlayState() {
+            if(!currentSongObject) return;
+            const localPlayer = document.getElementById('localAudioPlayer');
+
+            if (isPlaying) {
+                if(currentSongObject.isLocal) localPlayer.pause();
+                else if(scWidget) scWidget.pause();
+                isPlaying = false;
+                document.getElementById('pImg').classList.remove('spinning');
+            } else {
+                if(currentSongObject.isLocal) localPlayer.play();
+                else if(scWidget) scWidget.play();
+                isPlaying = true;
+                document.getElementById('pImg').classList.add('spinning');
+            }
+            updatePlayButtonIcon(isPlaying);
+        }
+
+        function updatePlayButtonIcon(playing) {
+            document.getElementById('playBtn').innerHTML = playing ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+        }
+
+        function setupVolumeControl() {
+            document.getElementById('volumeSlider').addEventListener('input', function() {
+                document.getElementById('localAudioPlayer').volume = this.value / 100;
+                if(scWidget) scWidget.setVolume(this.value);
+            });
+        }
+
+        function nextTrack() {
+            if(currentQueue.length === 0) return;
+            currentTrackIndex = (currentTrackIndex + 1) % currentQueue.length;
+            playSongObject(currentQueue[currentTrackIndex], currentTrackIndex);
+        }
+
+        /* LIKES & HISTORY */
+        async function toggleLikeSong(song, iconId) {
+            if(!token) return openAuthModal('login');
+            try {
+                const res = await fetch(`${API_BASE}/user/like`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${token}`},
+                    body: JSON.stringify({ song })
+                });
+                if(res.ok) {
+                    showToast('❤️ Đã thêm vào danh sách yêu thích!');
+                    document.getElementById(iconId).classList.add('liked');
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        async function loadLikedSongs() {
+            if(!token) return;
+            try {
+                const res = await fetch(`${API_BASE}/user/likes`, { headers: {'Authorization': `Bearer ${token}`} });
+                const data = await res.json();
+                renderMusicGrid(data, 'likesMusicGrid');
+            } catch(e) { console.error(e); }
+        }
+
+        async function savePlaybackHistory(song) {
+            if(!token) return;
+            try {
+                await fetch(`${API_BASE}/user/history`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${token}`},
+                    body: JSON.stringify({ song })
+                });
+            } catch(e) { console.error(e); }
+        }
+
+        async function loadHistorySongs() {
+            if(!token) return;
+            try {
+                const res = await fetch(`${API_BASE}/user/history`, { headers: {'Authorization': `Bearer ${token}`} });
+                const data = await res.json();
+                renderMusicGrid(data, 'historyMusicGrid');
+            } catch(e) { console.error(e); }
+        }
+
+        /* UPLOAD */
+        function openUploadModal() {
+            if(!token) return openAuthModal('login');
+            if(!currentUser || !currentUser.isPremium) {
+                return showToast('Chỉ tài khoản Premium mới mở được tính năng upload! 👑', true);
+            }
+            document.getElementById('uploadModal').style.display = 'flex';
+        }
+        function closeUploadModal() { document.getElementById('uploadModal').style.display = 'none'; }
+
+        async function submitUploadSong() {
+            const title = document.getElementById('upTitle').value;
+            const audioFile = document.getElementById('upAudio').files[0];
+            const imageFile = document.getElementById('upImage').files[0];
+
+            if(!title || !audioFile) return showToast('Vui lòng nhập tên bài và chọn tệp MP3!', true);
+
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('audio', audioFile);
+            if(imageFile) formData.append('image', imageFile);
+
+            showToast('⏳ Đang xử lý upload và mã hóa file âm thanh...');
+            try {
+                const res = await fetch(`${API_BASE}/music/upload`, {
+                    method: 'POST',
+                    headers: {'Authorization': `Bearer ${token}`},
+                    body: formData
+                });
+                const data = await res.json();
+                if(!res.ok) throw new Error(data.error);
+
+                showToast('🚀 Tải nhạc lên Cloud cá nhân thành công!');
+                closeUploadModal();
+                loadCustomSongs();
+            } catch(err) {
+                showToast(err.message, true);
+            }
+        }
+
+        async function loadCustomSongs() {
+            try {
+                const res = await fetch(`${API_BASE}/music/custom`);
+                const data = await res.json();
+                renderMusicGrid(data, 'customMusicGrid');
+            } catch(e) { console.error(e); }
+        }
+
+        /* ADMIN PANEL */
+        async function loadAdminPanel() {
+            try {
+                const res = await fetch(`${API_BASE}/admin/users`, { headers: {'Authorization': `Bearer ${token}`} });
+                const users = await res.json();
+                const tbody = document.getElementById('adminUserTableBody');
+                tbody.innerHTML = '';
+
+                users.forEach(u => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${u.id}</td>
+                        <td><b>${u.username}</b></td>
+                        <td>${u.role}</td>
+                        <td>${u.isPremium ? '👑 Premium' : 'Free'}</td>
+                        <td><button onclick="toggleUserPremiumReal('${u.id}')" style="padding:4px 8px; border-radius:6px; background:var(--surface); color:white; cursor:pointer;">Toggle Premium</button></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch(e) { console.error(e); }
+        }
+
+        async function toggleUserPremiumReal(userId) {
+            try {
+                const res = await fetch(`${API_BASE}/admin/toggle-premium`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${token}`},
+                    body: JSON.stringify({ userId })
+                });
+                const data = await res.json();
+                showToast(data.message);
+                loadAdminPanel();
+            } catch(e) { console.error(e); }
+        }
+    </script>
+</body>
+</html>

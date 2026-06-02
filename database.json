@@ -1,0 +1,278 @@
+{
+  "users": [
+    {
+      "id": "admin-id",
+      "username": "admin",
+      "password": "$2b$10$1DsOIm91/5UUpZKzvX671u2opaX2m7oWAjtoBnP45E000AyRP053G",
+      "role": "admin",
+      "isPremium": true,
+      "avatar": "https://picsum.photos/200?random=admin"
+    },
+    {
+      "id": "user_1780309788492",
+      "username": "truongdz",
+      "password": "$2b$10$NtZAdW3TqKqLdtJU4D/jL.nLR75eobse6clVGrm3.cbHK3p0swsAW",
+      "role": "user",
+      "isPremium": true,
+      "avatar": "https://picsum.photos/200?random=0.08592875419318369"
+    },
+    {
+      "id": "user_1780311391251",
+      "username": "adaadadad",
+      "password": "$2b$10$SEAUaRQO4gGR43whSVgVw.g212ZYRWJM.8FIUUDoeJgFMqwfaUVbq",
+      "role": "user",
+      "isPremium": false,
+      "avatar": "https://picsum.photos/200?random=0.06496839209936678"
+    }
+  ],
+  "playlists": [],
+  "likes": [
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_2300685431",
+        "title": "Sẵn Sàng Yêu Em Đi Thôi - UperSdie Ft Song Đat Remix",
+        "artist": "Hoàng Trà My 2 ✪",
+        "img": "https://i1.sndcdn.com/artworks-Xp854Duu1ZW4RU2b-DAWJBg-t500x500.jpg",
+        "src": "https://soundcloud.com/thao-nguyennhat/sa-n-sa-ng-ye-u-em-i-tho-i",
+        "duration": 325943,
+        "isLocal": false
+      }
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_2317889027",
+        "title": "Sẵn Sàng Yêu Em Đi Thôi (Remix) - UperSdie ft. Song Đạt Mix",
+        "artist": "BluTez",
+        "img": "https://i1.sndcdn.com/artworks-QjszCGZHjGZcCwAc-zidZdQ-t500x500.jpg",
+        "src": "https://soundcloud.com/blutete/s-n-s-ng-y-u-em-i-th-i-remix",
+        "duration": 325943,
+        "isLocal": false
+      }
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_1624846704",
+        "title": "Sợ Ngày Mai Em Đi Mất Remix",
+        "artist": "Nguyen Viet Long ✪",
+        "img": "https://i1.sndcdn.com/artworks-JLnH9SvtkNWMYbCR-Daza5w-t500x500.jpg",
+        "src": "https://soundcloud.com/v1xxexam/s-ng-y-mai-em-i-m-t-remix",
+        "duration": 293266,
+        "isLocal": false
+      }
+    }
+  ],
+  "history": [
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_2317667450",
+        "title": "MIXSET Em Hat Ai Nghe - NamPham",
+        "artist": "Pham Bao Nam",
+        "img": "https://i1.sndcdn.com/artworks-omr3yn7cKgUzm6eg-pi61BQ-t500x500.jpg",
+        "src": "https://soundcloud.com/grapber/mixtape-em-hat-ai-nghe-nampham",
+        "duration": 1275474,
+        "isLocal": false
+      },
+      "listenedAt": 1780312417259
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_1327633060",
+        "title": "Em Hát Ai Nghe x Đoạn Tuyệt Nàng Đi Remix Frexs Remix  Nhạc Nền Florentino",
+        "artist": "BD Media Music",
+        "img": "https://i1.sndcdn.com/artworks-JYf2MzFWk5lhcyAy-uGRQyQ-t500x500.jpg",
+        "src": "https://soundcloud.com/bdmediacontacst/em-h-t-ai-nghe-x-o-n-tuy-t-n",
+        "duration": 298678,
+        "isLocal": false
+      },
+      "listenedAt": 1780312412100
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_1640522883",
+        "title": "Ai Hát Em Nghe - Dương Edward The Mask Singer ( Lossless )",
+        "artist": "Hiếu Phạm",
+        "img": "https://i1.sndcdn.com/artworks-yfh7mCRo4So0FlGp-hnpjfw-t500x500.jpg",
+        "src": "https://soundcloud.com/hi-u-ph-m-6/ai-hat-em-nghe-duong-edward-the-mask-singer-lossless",
+        "duration": 266343,
+        "isLocal": false
+      },
+      "listenedAt": 1780312410508
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_1624846704",
+        "title": "Sợ Ngày Mai Em Đi Mất Remix",
+        "artist": "Nguyen Viet Long ✪",
+        "img": "https://i1.sndcdn.com/artworks-JLnH9SvtkNWMYbCR-Daza5w-t500x500.jpg",
+        "src": "https://soundcloud.com/v1xxexam/s-ng-y-mai-em-i-m-t-remix",
+        "duration": 293266,
+        "isLocal": false
+      },
+      "listenedAt": 1780311360583
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_2317889027",
+        "title": "Sẵn Sàng Yêu Em Đi Thôi (Remix) - UperSdie ft. Song Đạt Mix",
+        "artist": "BluTez",
+        "img": "https://i1.sndcdn.com/artworks-QjszCGZHjGZcCwAc-zidZdQ-t500x500.jpg",
+        "src": "https://soundcloud.com/blutete/s-n-s-ng-y-u-em-i-th-i-remix",
+        "duration": 325943,
+        "isLocal": false
+      },
+      "listenedAt": 1780311032369
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_2300685431",
+        "title": "Sẵn Sàng Yêu Em Đi Thôi - UperSdie Ft Song Đat Remix",
+        "artist": "Hoàng Trà My 2 ✪",
+        "img": "https://i1.sndcdn.com/artworks-Xp854Duu1ZW4RU2b-DAWJBg-t500x500.jpg",
+        "src": "https://soundcloud.com/thao-nguyennhat/sa-n-sa-ng-ye-u-em-i-tho-i",
+        "duration": 325943,
+        "isLocal": false
+      },
+      "listenedAt": 1780310671896
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_1624846704",
+        "title": "Sợ Ngày Mai Em Đi Mất Remix",
+        "artist": "Nguyen Viet Long ✪",
+        "img": "https://i1.sndcdn.com/artworks-JLnH9SvtkNWMYbCR-Daza5w-t500x500.jpg",
+        "src": "https://soundcloud.com/v1xxexam/s-ng-y-mai-em-i-m-t-remix",
+        "duration": 293266,
+        "isLocal": false
+      },
+      "listenedAt": 1780310376632
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_1624846704",
+        "title": "Sợ Ngày Mai Em Đi Mất Remix",
+        "artist": "Nguyen Viet Long ✪",
+        "img": "https://i1.sndcdn.com/artworks-JLnH9SvtkNWMYbCR-Daza5w-t500x500.jpg",
+        "src": "https://soundcloud.com/v1xxexam/s-ng-y-mai-em-i-m-t-remix",
+        "duration": 293266,
+        "isLocal": false
+      },
+      "listenedAt": 1780310356948
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_2129584902",
+        "title": "Cao Ốc 20 x Ngày Mai Em Đi Mất - Tuấn Smile Remix",
+        "artist": "Tuấn Smile Remix",
+        "img": "https://i1.sndcdn.com/artworks-BEBSNKjClDyvBE0x-Wskfhw-t500x500.jpg",
+        "src": "https://soundcloud.com/h-n-nguy-n-256869293/cao-c-20-x-ng-y-mai-em-i-m-t",
+        "duration": 385453,
+        "isLocal": false
+      },
+      "listenedAt": 1780310353539
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_2129584902",
+        "title": "Cao Ốc 20 x Ngày Mai Em Đi Mất - Tuấn Smile Remix",
+        "artist": "Tuấn Smile Remix",
+        "img": "https://i1.sndcdn.com/artworks-BEBSNKjClDyvBE0x-Wskfhw-t500x500.jpg",
+        "src": "https://soundcloud.com/h-n-nguy-n-256869293/cao-c-20-x-ng-y-mai-em-i-m-t",
+        "duration": 385453,
+        "isLocal": false
+      },
+      "listenedAt": 1780310332669
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_1476877222",
+        "title": "so ngay mai em di mat...",
+        "artist": "Hoang Van",
+        "img": "https://i1.sndcdn.com/artworks-N3eQYWRgSSgEskNa-cGorQw-t500x500.jpg",
+        "src": "https://soundcloud.com/hvannnef/so-ngay-mai-em-di-mat",
+        "duration": 289182,
+        "isLocal": false
+      },
+      "listenedAt": 1780310278147
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_1476877222",
+        "title": "so ngay mai em di mat...",
+        "artist": "Hoang Van",
+        "img": "https://i1.sndcdn.com/artworks-N3eQYWRgSSgEskNa-cGorQw-t500x500.jpg",
+        "src": "https://soundcloud.com/hvannnef/so-ngay-mai-em-di-mat",
+        "duration": 289182,
+        "isLocal": false
+      },
+      "listenedAt": 1780310276448
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_1476877222",
+        "title": "so ngay mai em di mat...",
+        "artist": "Hoang Van",
+        "img": "https://i1.sndcdn.com/artworks-N3eQYWRgSSgEskNa-cGorQw-t500x500.jpg",
+        "src": "https://soundcloud.com/hvannnef/so-ngay-mai-em-di-mat",
+        "duration": 289182,
+        "isLocal": false
+      },
+      "listenedAt": 1780310273955
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_2330542643",
+        "title": "Sẵn Sàng Yêu Em Đi Thôi_",
+        "artist": "Ductho",
+        "img": "https://i1.sndcdn.com/artworks-Jyn5YykGFwhNBL7R-WbWwBg-t500x500.jpg",
+        "src": "https://soundcloud.com/ductho-683485351/sa-n-sa-ng-ye-u-em-i-tho-i",
+        "duration": 325943,
+        "isLocal": false
+      },
+      "listenedAt": 1780310179359
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_2300685431",
+        "title": "Sẵn Sàng Yêu Em Đi Thôi - UperSdie Ft Song Đat Remix",
+        "artist": "Hoàng Trà My 2 ✪",
+        "img": "https://i1.sndcdn.com/artworks-Xp854Duu1ZW4RU2b-DAWJBg-t500x500.jpg",
+        "src": "https://soundcloud.com/thao-nguyennhat/sa-n-sa-ng-ye-u-em-i-tho-i",
+        "duration": 325943,
+        "isLocal": false
+      },
+      "listenedAt": 1780309851044
+    },
+    {
+      "userId": "user_1780309788492",
+      "song": {
+        "id": "sc_639977331",
+        "title": "Chris Brown feat. Gunna - Heat",
+        "artist": "Hot97Hits",
+        "img": "https://i1.sndcdn.com/artworks-000555513216-21sxu2-t500x500.jpg",
+        "src": "https://soundcloud.com/user-728116021/chris-brown-heat-audio-ft-gunna-2",
+        "duration": 219030,
+        "isLocal": false
+      },
+      "listenedAt": 1780309799087
+    }
+  ],
+  "customSongs": []
+}
